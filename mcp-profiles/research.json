@@ -1,0 +1,18 @@
+{
+  "name": "research",
+  "description": "Web + docs MCPs. For research-heavy sessions.",
+  "estimatedSavings": "5000-15000 tokens per turn (vs full)",
+  "mcpServers": {
+    "fetch": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-fetch"]
+    },
+    "brave-search": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-brave-search"],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
+    }
+  }
+}

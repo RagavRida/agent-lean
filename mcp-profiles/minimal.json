@@ -1,0 +1,6 @@
+{
+  "name": "minimal",
+  "description": "No MCP servers loaded. Core Claude Code tools only. Biggest token savings.",
+  "estimatedSavings": "20000-40000 tokens per turn",
+  "mcpServers": {}
+}

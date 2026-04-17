@@ -1,0 +1,14 @@
+{
+  "name": "git-only",
+  "description": "GitHub MCP only. For PR/issue work without heavy research tooling.",
+  "estimatedSavings": "10000-20000 tokens per turn",
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    }
+  }
+}

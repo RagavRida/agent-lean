@@ -1,0 +1,38 @@
+{
+  "name": "claude-lean",
+  "version": "0.1.0",
+  "description": "Cut tool-schema tokens in Claude Code. MCP profiles, scoped agents, and a measurement CLI.",
+  "bin": {
+    "claude-lean": "cli/index.js"
+  },
+  "scripts": {
+    "test": "node test/smoke.test.js",
+    "start": "node cli/index.js"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "mcp",
+    "tokens",
+    "cost",
+    "optimization",
+    "anthropic"
+  ],
+  "author": "",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "cli/",
+    "lib/",
+    "mcp-profiles/",
+    "agents/",
+    "README.md",
+    "LICENSE"
+  ]
+}
