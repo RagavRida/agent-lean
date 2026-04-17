@@ -1,9 +1,9 @@
 {
-  "name": "claude-lean",
-  "version": "0.1.0",
-  "description": "Cut tool-schema tokens in Claude Code. MCP profiles, scoped agents, and a measurement CLI.",
+  "name": "agent-lean",
+  "version": "0.3.0",
+  "description": "Cut input and output tokens across Claude Code, Cursor, Windsurf, and Codex. MCP profiles, scoped agents, curated skills, measurement.",
   "bin": {
-    "claude-lean": "cli/index.js"
+    "agent-lean": "cli/index.js"
   },
   "scripts": {
     "test": "node test/smoke.test.js",
@@ -14,12 +14,17 @@
   "keywords": [
     "claude",
     "claude-code",
+    "cursor",
+    "windsurf",
+    "codex",
     "mcp",
     "tokens",
     "cost",
-    "optimization",
-    "anthropic"
+    "optimization"
   ],
+  "dependencies": {
+    "@iarna/toml": "^2.2.5"
+  },
   "author": "",
   "license": "MIT",
   "repository": {
@@ -34,7 +39,10 @@
     "lib/",
     "mcp-profiles/",
     "agents/",
+    "commands/",
+    ".claude-plugin/",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ]
 }

@@ -17,9 +17,9 @@ labels: bug
 - Claude Code version:
 - Node version:
 - OS:
-- `claude-lean` version:
+- `agent-lean` version:
 
-**Output of `claude-lean measure`**
+**Output of `agent-lean measure`**
 
 ```
 (paste here)

@@ -13,7 +13,7 @@ function run(name, fn) {
   }
 }
 
-console.log('claude-lean smoke tests');
+console.log('agent-lean smoke tests');
 console.log('─'.repeat(40));
 
 run('estimateMcpTokens returns 0 for empty config', () => {

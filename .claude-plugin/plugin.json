@@ -1,0 +1,11 @@
+{
+  "name": "agent-lean",
+  "description": "Cut input-side tokens (MCP schemas, bloated memory) and output-side tokens (curated skills) in Claude Code. Measure, profile, and optimize from inside your session.",
+  "version": "0.2.0",
+  "author": {
+    "name": "agent-lean contributors",
+    "url": "https://github.com/RagavRida/agent-lean"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/RagavRida/agent-lean"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/schemas/claude-plugin-marketplace.json",
+  "name": "agent-lean",
+  "owner": {
+    "name": "RagavRida",
+    "url": "https://github.com/RagavRida"
+  },
+  "plugins": [
+    {
+      "name": "agent-lean",
+      "source": "./",
+      "description": "Cut Claude Code tokens: MCP profiles (input), curated skills (output), CLAUDE.md measurement.",
+      "tags": ["optimization", "cost", "mcp", "tokens", "measurement"]
+    }
+  ]
+}

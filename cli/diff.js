@@ -3,7 +3,7 @@ const { estimateMcpTokens } = require('../lib/mcp-sizes');
 
 function diff(a, b) {
   if (!a || !b) {
-    console.error('Usage: claude-lean diff <profile-a> <profile-b>');
+    console.error('Usage: agent-lean diff <profile-a> <profile-b>');
     process.exit(1);
   }
 

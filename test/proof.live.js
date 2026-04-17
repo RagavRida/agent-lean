@@ -40,7 +40,7 @@ function padL(s, n) {
 }
 
 async function main() {
-  console.log('claude-lean PROOF: real MCP token measurements');
+  console.log('agent-lean PROOF: real MCP token measurements');
   console.log('='.repeat(68));
   console.log('Spawning real MCP servers. First run downloads packages via npx.\n');
 
@@ -79,7 +79,7 @@ async function main() {
   const opusRate = 15;
   const sonnetRate = 3;
 
-  console.log('\nIf a user disables these 3 MCPs via `claude-lean profile use minimal`:');
+  console.log('\nIf a user disables these 3 MCPs via `agent-lean profile use minimal`:');
   console.log(`  Per-turn savings:           ~${totalTokens.toLocaleString('en-US')} input tokens`);
   console.log(`  Over ${turns} turns (no cache):   ~${(totalTokens * turns).toLocaleString('en-US')} tokens`);
   console.log(

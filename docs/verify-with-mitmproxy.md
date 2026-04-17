@@ -1,14 +1,14 @@
 # Verify with mitmproxy
 
-The `claude-lean measure --exact` and `npm run proof` commands prove MCP servers ship real schema bytes. This guide closes the last gap: **verifying that Claude Code actually sends those bytes to `api.anthropic.com`**.
+The `agent-lean measure --exact` and `npm run proof` commands prove MCP servers ship real schema bytes. This guide closes the last gap: **verifying that Claude Code actually sends those bytes to `api.anthropic.com`**.
 
 You'll capture a real Claude Code API request, inspect the `tools` array, and confirm that swapping MCP profiles changes what's sent over the wire.
 
 ## What this verifies
 
 - Claude Code reads `~/.claude.json` → spawns MCP servers → includes their `tools/list` output in every API request.
-- `claude-lean profile use <name>` directly reduces the `tools` array sent to Anthropic.
-- The per-turn token savings reported by `claude-lean` reflect real billed input tokens.
+- `agent-lean profile use <name>` directly reduces the `tools` array sent to Anthropic.
+- The per-turn token savings reported by `agent-lean` reflect real billed input tokens.
 
 ## Security warning
 
@@ -65,7 +65,7 @@ The `NODE_EXTRA_CA_CERTS` line is the key — Node.js (and therefore Claude Code
 ## Step 4 — Capture a baseline request (full profile)
 
 ```bash
-claude-lean profile use full
+agent-lean profile use full
 # In a new shell with the proxy env vars set:
 claude
 ```
@@ -87,7 +87,7 @@ Export the request body:
 ## Step 5 — Capture a lean request (minimal profile)
 
 ```bash
-claude-lean profile use minimal
+agent-lean profile use minimal
 # Restart Claude Code (it reads ~/.claude.json on startup)
 claude
 ```
@@ -104,7 +104,7 @@ mitmdump -nr full-capture.mitm --set console_eventlog_verbosity=error \
 
 Simpler: in mitmweb, look at the `Content-Length` header of each request. The difference in bytes is the real wire cost of your MCP choice.
 
-**Expected result:** the `full` capture's body is larger by approximately the token estimate `claude-lean` reported.
+**Expected result:** the `full` capture's body is larger by approximately the token estimate `agent-lean` reported.
 
 ## Step 7 — Clean up
 
@@ -132,4 +132,4 @@ unset HTTPS_PROXY HTTP_PROXY NODE_EXTRA_CA_CERTS
 
 ## Why this matters
 
-`claude-lean` is only useful if its reported savings translate to real API cost reduction. This verification shows that the bytes you measure locally are the same bytes Anthropic charges you for. If your capture shows anything different, open an issue with the redacted request body.
+`agent-lean` is only useful if its reported savings translate to real API cost reduction. This verification shows that the bytes you measure locally are the same bytes Anthropic charges you for. If your capture shows anything different, open an issue with the redacted request body.

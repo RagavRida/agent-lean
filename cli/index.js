@@ -3,37 +3,49 @@
 const measure = require('./measure');
 const profile = require('./profile');
 const diff = require('./diff');
+const install = require('./install');
 
 const [, , cmd, ...args] = process.argv;
 
 const HELP = `
-claude-lean — cut tool-schema tokens in Claude Code
+agent-lean — cut input + output tokens across Claude Code, Cursor, Windsurf, Codex
 
 Usage:
-  claude-lean measure [--exact]            Show current MCP token cost
-                                           --exact spawns MCPs and measures real schemas
-  claude-lean profile list                 List available profiles
-  claude-lean profile use <name>           Switch to a profile (backs up current)
-  claude-lean profile save <name>          Save current MCP config as a named profile
-  claude-lean diff <a> <b>                 Compare two profiles
+  agent-lean measure [--exact]                           Measure MCP cost across detected tools
+  agent-lean measure --memory                            Measure CLAUDE.md + user memory cost
+  agent-lean profile list                                List bundled MCP profiles
+  agent-lean profile use <name> [--tool <id>|all]        Apply profile (backs up current)
+  agent-lean profile save <name> --tool <id>             Save current MCP config as a named profile
+  agent-lean diff <a> <b>                                Compare two profiles
+  agent-lean install --list                              List installable output-savings skills
+  agent-lean install <skill> [--tool <id>|all]           Install a skill (e.g. caveman)
 
+Supported tools: claude-code, cursor, windsurf, codex  (use "all" or omit to apply to every detected)
 Profiles included: minimal, git-only, research, full
+Skills included:   caveman, caveman-compress
 
 Examples:
-  claude-lean measure
-  claude-lean measure --exact
-  claude-lean profile use minimal
-  claude-lean diff full minimal
+  agent-lean measure
+  agent-lean measure --exact
+  agent-lean profile use minimal
+  agent-lean profile use git-only --tool cursor
+  agent-lean install caveman
+  agent-lean diff full minimal
 `;
 
 function main() {
   switch (cmd) {
     case 'measure':
-      return measure({ exact: args.includes('--exact') });
+      return measure({
+        exact: args.includes('--exact'),
+        memory: args.includes('--memory'),
+      });
     case 'profile':
-      return profile(args[0], args[1]);
+      return profile(args[0], ...args.slice(1));
     case 'diff':
       return diff(args[0], args[1]);
+    case 'install':
+      return install(args[0], ...args.slice(1));
     case '--help':
     case '-h':
     case 'help':
