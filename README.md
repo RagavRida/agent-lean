@@ -60,9 +60,43 @@ The `agents/` directory contains drop-in Claude Code agent definitions. Copy the
 
 ## How token estimates work
 
-`claude-lean measure` parses your `~/.claude.json`, counts MCP servers, and looks up empirical schema sizes in [`lib/mcp-sizes.js`](./lib/mcp-sizes.js). Unknown MCPs default to 8K tokens. **Numbers are estimates** — the actual size depends on the MCP server version, but the relative comparison between profiles is accurate.
+Two modes:
 
-See a more accurate number for your setup? Open a PR to update `lib/mcp-sizes.js`.
+**Default (`claude-lean measure`)** — parses your `~/.claude.json`, counts MCP servers, and looks up empirical schema sizes in [`lib/mcp-sizes.js`](./lib/mcp-sizes.js). Unknown MCPs default to 8K tokens. Fast (no subprocess spawn), approximate.
+
+**Exact (`claude-lean measure --exact`)** — spawns each configured MCP server, completes the MCP handshake, calls `tools/list`, and measures real schema JSON bytes. Token count uses ~3.5 chars/token heuristic (not Anthropic's tokenizer). Slower (10–30s), accurate for your actual server versions.
+
+Example real measurement of the reference `@modelcontextprotocol/server-everything`: **13 tools, 6,556 bytes, ~1,874 tokens** — meaningfully less than the 8K default. The static estimates are conservative for unknown servers; use `--exact` when you want the real number.
+
+See a more accurate number for your setup? Run `--exact` and PR the result into `lib/mcp-sizes.js`.
+
+## Proof it works
+
+Run the proof script yourself:
+
+```bash
+npm run proof
+```
+
+It spawns three real MCP servers (`everything`, `memory`, `sequential-thinking` — no auth required), completes the MCP handshake, and measures their actual `tools/list` byte sizes. Sample output from one run:
+
+```
+MCP                        Tools       Bytes      Tokens
+everything                    13       6,556       1,874
+memory                         9       9,808       2,803
+sequential-thinking            1       4,503       1,287
+TOTAL                         23      20,867       5,964
+
+Per-turn savings if disabled: ~5,964 input tokens
+Over 20 turns, Opus ($15/M):  ~$1.79 per session (no cache)
+With prompt cache (90% hit):  ~$0.18 per Opus session
+```
+
+The script writes `proof.json` with the raw measurements so you can share reproducible evidence. These are real bytes from real MCP servers — not estimates.
+
+### End-to-end verification with mitmproxy
+
+Want to see the savings on the wire? [`docs/verify-with-mitmproxy.md`](./docs/verify-with-mitmproxy.md) walks you through capturing actual Claude Code → `api.anthropic.com` requests, inspecting the `tools` array, and confirming that swapping profiles changes what you're billed for.
 
 ## Honest caveats
 

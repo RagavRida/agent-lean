@@ -15,7 +15,7 @@ function list() {
   for (const name of profiles) {
     const p = loadProfile(name);
     const { total } = estimateMcpTokens(p.mcpServers || {});
-    console.log(` ${name.padEnd(16)} ~${total.toLocaleString().padStart(6)} MCP tokens  — ${p.description || ''}`);
+    console.log(` ${name.padEnd(16)} ~${total.toLocaleString('en-US').padStart(6)} MCP tokens  — ${p.description || ''}`);
   }
   console.log('');
 }
@@ -30,7 +30,7 @@ function use(name) {
 
   const { total } = estimateMcpTokens(profile.mcpServers || {});
   console.log(`\nSwitched to profile: ${name}`);
-  console.log(`  MCP schema cost now: ~${total.toLocaleString()} tokens/turn`);
+  console.log(`  MCP schema cost now: ~${total.toLocaleString('en-US')} tokens/turn`);
   if (backupPath) console.log(`  Previous config backed up to: ${backupPath}`);
   console.log('\nRestart Claude Code for changes to take effect.\n');
 }

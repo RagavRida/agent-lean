@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "node test/smoke.test.js",
+    "test:live": "node test/exact.live.js",
+    "proof": "node test/proof.live.js",
     "start": "node cli/index.js"
   },
   "keywords": [

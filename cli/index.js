@@ -10,7 +10,8 @@ const HELP = `
 claude-lean — cut tool-schema tokens in Claude Code
 
 Usage:
-  claude-lean measure                      Show current MCP token cost
+  claude-lean measure [--exact]            Show current MCP token cost
+                                           --exact spawns MCPs and measures real schemas
   claude-lean profile list                 List available profiles
   claude-lean profile use <name>           Switch to a profile (backs up current)
   claude-lean profile save <name>          Save current MCP config as a named profile
@@ -20,6 +21,7 @@ Profiles included: minimal, git-only, research, full
 
 Examples:
   claude-lean measure
+  claude-lean measure --exact
   claude-lean profile use minimal
   claude-lean diff full minimal
 `;
@@ -27,7 +29,7 @@ Examples:
 function main() {
   switch (cmd) {
     case 'measure':
-      return measure();
+      return measure({ exact: args.includes('--exact') });
     case 'profile':
       return profile(args[0], args[1]);
     case 'diff':
