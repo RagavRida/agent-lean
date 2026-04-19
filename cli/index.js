@@ -4,6 +4,7 @@ const measure = require('./measure');
 const profile = require('./profile');
 const diff = require('./diff');
 const install = require('./install');
+const search = require('./search');
 
 const [, , cmd, ...args] = process.argv;
 
@@ -17,6 +18,8 @@ Usage:
   agent-lean profile use <name> [--tool <id>|all]        Apply profile (backs up current)
   agent-lean profile save <name> --tool <id>             Save current MCP config as a named profile
   agent-lean diff <a> <b>                                Compare two profiles
+  agent-lean search <cap>...                             Find MCPs by capability (pdf, tex, db, ...)
+  agent-lean search <cap>... --make <profile-name>       Compose a profile from matches
   agent-lean install --list                              List installable output-savings skills
   agent-lean install <skill> [--tool <id>|all]           Install a skill (e.g. caveman)
 
@@ -46,6 +49,8 @@ function main() {
       return diff(args[0], args[1]);
     case 'install':
       return install(args[0], ...args.slice(1));
+    case 'search':
+      return search(...args);
     case '--help':
     case '-h':
     case 'help':
