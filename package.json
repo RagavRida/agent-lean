@@ -29,7 +29,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/RagavRida/agent-lean.git"
   },
   "engines": {
     "node": ">=18"
