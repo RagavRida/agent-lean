@@ -5,6 +5,9 @@ const profile = require('./profile');
 const diff = require('./diff');
 const install = require('./install');
 const search = require('./search');
+const optimize = require('./optimize');
+const budget = require('./budget');
+const minify = require('./minify');
 
 const [, , cmd, ...args] = process.argv;
 
@@ -22,18 +25,16 @@ Usage:
   agent-lean search <cap>... --make <profile-name>       Compose a profile from matches
   agent-lean install --list                              List installable output-savings skills
   agent-lean install <skill> [--tool <id>|all]           Install a skill (e.g. caveman)
+  agent-lean optimize "<prompt>" [--apply] [--tool <id>] Smart profile recommendation from prompt
+  agent-lean minify [--tool <id>]                        Analyze schema minification savings
+  agent-lean budget start [--model opus|sonnet|haiku]    Start tracking session token spend
+  agent-lean budget tick <session-id>                    Record a turn
+  agent-lean budget report <session-id> [--cache 0-100]  Show session cost report
+  agent-lean budget list                                 List all tracked sessions
 
 Supported tools: claude-code, cursor, windsurf, codex  (use "all" or omit to apply to every detected)
 Profiles included: minimal, git-only, research, full
 Skills included:   caveman, caveman-compress
-
-Examples:
-  agent-lean measure
-  agent-lean measure --exact
-  agent-lean profile use minimal
-  agent-lean profile use git-only --tool cursor
-  agent-lean install caveman
-  agent-lean diff full minimal
 `;
 
 function main() {
@@ -51,6 +52,12 @@ function main() {
       return install(args[0], ...args.slice(1));
     case 'search':
       return search(...args);
+    case 'optimize':
+      return optimize(...args);
+    case 'minify':
+      return minify(...args);
+    case 'budget':
+      return budget(args[0], ...args.slice(1));
     case '--help':
     case '-h':
     case 'help':

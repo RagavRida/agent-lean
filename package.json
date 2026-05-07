@@ -1,7 +1,7 @@
 {
   "name": "agent-lean",
-  "version": "0.3.0",
-  "description": "Cut input and output tokens across Claude Code, Cursor, Windsurf, and Codex. MCP profiles, scoped agents, curated skills, measurement.",
+  "version": "0.4.0",
+  "description": "Cut input and output tokens across Claude Code, Cursor, Windsurf, and Codex. MCP profiles, smart auto-profiling, schema minification, dedup detection, session budget tracking, scoped agents, curated skills.",
   "bin": {
     "agent-lean": "cli/index.js"
   },

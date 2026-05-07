@@ -1,30 +1,45 @@
 # Changelog
 
-## 0.3.0 — 2026-04-18
+## 0.4.0 — Smart Token Recovery
 
-**Renamed: `claude-lean` → `agent-lean`.**
+### New features
 
-- Multi-tool support via an adapter layer: Claude Code, Cursor, Windsurf, Codex.
-- `measure`, `profile use`, and `install` auto-detect installed tools and operate across all of them (or target one with `--tool <id>`).
-- New `lib/adapters/` interface — each tool adapter exposes `getMcpServers`, `setMcpServers`, `rulesPaths`, `skillDestination`.
-- Added `@iarna/toml` dependency for Codex config support.
+- **`agent-lean optimize "<prompt>"`** — Analyze your task and auto-recommend the leanest MCP profile. Detects task type (pure code, git, research, etc.) from prompt keywords and selects the profile with minimal waste. Add `--apply` to auto-switch.
+- **`agent-lean minify`** — Analyze schema minification potential. Spawns MCPs, measures their schemas, and estimates ~40-60% byte savings from stripping verbose descriptions and examples.
+- **`agent-lean budget start|tick|report|list`** — Session-level token spend tracking. Record per-turn schema costs, view cumulative reports with cache-adjusted pricing across Opus, Sonnet, Haiku, and GPT-4o.
+- **Tool deduplication detection** — integrated into `optimize`. Warns when MCP servers duplicate built-in capabilities (e.g. `filesystem` MCP vs Claude Code's built-in Read/Write tools).
 
-## Unreleased
+### New libraries
 
-- `agent-lean measure --exact` — spawns configured MCP servers, completes the MCP handshake, measures real `tools/list` schema bytes. Falls back to static estimate on handshake failure.
-- `agent-lean measure --memory` — measures `CLAUDE.md`, recursively expands `@imports`, and counts user-level memory token footprint. Auto-detects [codebase-memory](https://github.com/RagavRida/codebase-memory) setups.
-- `agent-lean install <skill>` — installs curated MIT-licensed output-savings skills to `~/.claude/skills/`. Bundles [caveman](https://github.com/JuliusBrussee/caveman) and `caveman-compress` with attribution.
-- **Plugin form** — `.claude-plugin/plugin.json` + `.claude-plugin/marketplace.json` + slash commands (`/agent-lean:measure`, `/agent-lean:profile`, `/agent-lean:install`, `/agent-lean:optimize`). Install via `/plugin install RagavRida/agent-lean` from inside Claude Code.
-- `npm run proof` — reproducible proof script that measures 3 no-auth reference MCPs and writes `proof.json`.
-- `docs/verify-with-mitmproxy.md` — guide to capture real Claude Code API requests and verify on-the-wire savings.
-- Fix: force `en-US` locale for number formatting (avoids locale-specific outputs like `7,30,000`).
-- Fix: dollar savings formatted to 2 decimals in `diff` output.
+- `lib/auto-profile.js` — Keyword-based prompt intent detection and profile recommendation engine.
+- `lib/schema-minifier.js` — JSON Schema minification: strips `$schema`, `$id`, `examples`, `default`, truncates descriptions to first sentence.
+- `lib/dedup.js` — Overlap detection between MCP servers and built-in tool capabilities across all 4 supported AI tools.
+- `lib/budget-tracker.js` — Session persistence with per-turn recording and multi-model cost calculation.
 
-## 0.1.0 — 2026-04-17
+### Tests
 
-Initial release.
+- Expanded smoke tests from 6 to 21 covering all new modules.
 
-- MCP profiles: `minimal`, `git-only`, `research`, `full`
-- Scoped agents: `explorer`, `editor`, `researcher`, `git-worker`
-- CLI: `measure`, `profile list/use/save`, `diff`
-- Auto-backup of existing `~/.claude.json` on profile switch
+## 0.3.0 — Multi-tool Adapter Layer
+
+- Rename package `claude-lean` → `agent-lean`.
+- `lib/adapters/` — per-tool adapters for Claude Code, Cursor, Windsurf, Codex.
+- `measure`, `profile use`, `install` iterate every detected tool by default; `--tool <id>` targets one.
+- Codex adapter uses `@iarna/toml` for TOML config read/write.
+- `agent-lean search <cap>...` — find MCPs by capability and compose profiles.
+
+## 0.2.0 — Exact Measurement + Proof
+
+- `agent-lean measure --exact` — spawn MCPs, complete MCP handshake, measure real `tools/list` schema bytes.
+- `npm run proof` — reproducibly measures 3 reference MCPs and writes `proof.json`.
+- `docs/verify-with-mitmproxy.md` — end-to-end verification guide.
+- Fix: en-US locale for number formatting.
+- Fix: dollar savings formatted to 2 decimals.
+
+## 0.1.0 — Initial Release
+
+- 4 MCP profiles (minimal, git-only, research, full).
+- 4 scoped agents (explorer, editor, researcher, git-worker).
+- CLI: measure, profile list/use/save, diff.
+- Auto-backup of config on profile switch.
+- CI across Node 18/20/22.
